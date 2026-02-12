@@ -1,0 +1,110 @@
+{% extends 'grievance/base.html' %}
+
+{% block title %}Review Worker Application{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Review Worker Application</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info" role="alert">
+                        <strong>Applicant:</strong> {{ worker_profile.user.first_name }} {{ worker_profile.user.last_name }}
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Username:</strong>
+                            <p class="text-muted">{{ worker_profile.user.username }}</p>
+                        </div>
+                        <div class="col-6">
+                            <strong>Email:</strong>
+                            <p class="text-muted">{{ worker_profile.user.email }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <strong>Category:</strong>
+                            <p class="text-muted">
+                                {% if worker_profile.category %}
+                                    {{ worker_profile.get_category_display }}
+                                {% else %}
+                                    General
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-6">
+                            <strong>Applied On:</strong>
+                            <p class="text-muted">{{ worker_profile.applied_at|date:"d M, Y H:i" }}</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.status.id_for_label }}" class="form-label">
+                                Decision <span class="text-danger">*</span>
+                            </label>
+                            {{ form.status }}
+                            {% if form.status.errors %}
+                                <div class="text-danger small mt-1">{{ form.status.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.rejection_reason.id_for_label }}" class="form-label">
+                                Rejection Reason (if applicable)
+                            </label>
+                            {{ form.rejection_reason }}
+                            <small class="form-text text-muted d-block mt-1">
+                                Only required if you reject the application
+                            </small>
+                            {% if form.rejection_reason.errors %}
+                                <div class="text-danger small mt-1">{{ form.rejection_reason.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary flex-grow-1">Submit Decision</button>
+                            <a href="{% url 'grievance:worker_applications' %}" class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    select.form-control, textarea.form-control {
+        display: block;
+        width: 100%;
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    select.form-control:focus, textarea.form-control:focus {
+        color: #495057;
+        background-color: #fff;
+        border-color: #80bdff;
+        outline: 0;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+</style>
+{% endblock %}

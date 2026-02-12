@@ -1,0 +1,42 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="dashboard">
+    <div class="dash-head">
+        <div>
+            <h1>Citizen dashboard</h1>
+            <p>Track your requests and get updates in one place.</p>
+        </div>
+        <a class="button" href="{% url 'grievance:complaint_create' %}">New complaint</a>
+    </div>
+
+    {% if complaints %}
+        <div class="card-grid">
+            {% for complaint in complaints %}
+                <article class="card">
+                    <div class="card-top">
+                        <div>
+                            <span class="tag">{{ complaint.complaint_id }}</span>
+                            <h3>{{ complaint.title }}</h3>
+                        </div>
+                        <span class="badge status-{{ complaint.status|lower }}">{{ complaint.get_status_display }}</span>
+                    </div>
+                    <p class="muted">{{ complaint.location }} | {{ complaint.get_category_display }} | {{ complaint.get_priority_display }}</p>
+                    <p class="muted">Assigned: {{ complaint.assigned_worker|default:'Awaiting assignment' }}</p>
+                    <div class="card-actions">
+                        <a class="link" href="{% url 'grievance:complaint_detail' complaint.pk %}">View</a>
+                        {% if complaint.status == 'RESOLVED' and not complaint.feedback_rating %}
+                            <a class="link" href="{% url 'grievance:feedback' complaint.pk %}">Leave feedback</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No complaints yet</h3>
+            <p>Submit a complaint and it will appear here with real-time status updates.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

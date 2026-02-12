@@ -1,0 +1,183 @@
+{% extends 'grievance/base.html' %}
+
+{% block title %}Worker Applications{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Worker Applications Management</h2>
+
+    <!-- Pending Applications -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">
+                <i class="fas fa-hourglass-half"></i>
+                Pending Applications
+                <span class="badge bg-danger">{{ pending_applications.count }}</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            {% if pending_applications %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Username</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Category</th>
+                                <th>Applied</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for profile in pending_applications %}
+                                <tr>
+                                    <td>{{ profile.user.username }}</td>
+                                    <td>{{ profile.user.first_name }} {{ profile.user.last_name }}</td>
+                                    <td>{{ profile.user.email }}</td>
+                                    <td>
+                                        {% if profile.category %}
+                                            <span class="badge bg-info">{{ profile.get_category_display }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">General</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ profile.applied_at|date:"d M, Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'grievance:approve_worker' profile.id %}"
+                                           class="btn btn-sm btn-primary">
+                                            <i class="fas fa-check-circle"></i> Review
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info mb-0" role="alert">
+                    <i class="fas fa-info-circle"></i>
+                    No pending applications
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Approved Workers -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-check"></i>
+                Approved Workers
+                <span class="badge bg-light text-success">{{ approved_workers.count }}</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            {% if approved_workers %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Username</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Category</th>
+                                <th>Approved</th>
+                                <th>Complaints</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for profile in approved_workers %}
+                                <tr>
+                                    <td>{{ profile.user.username }}</td>
+                                    <td>{{ profile.user.first_name }} {{ profile.user.last_name }}</td>
+                                    <td>{{ profile.user.email }}</td>
+                                    <td>
+                                        {% if profile.category %}
+                                            <span class="badge bg-info">{{ profile.get_category_display }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">General</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ profile.approved_at|date:"d M, Y" }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            {{ profile.user.assigned_complaints.all|length }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info mb-0" role="alert">
+                    <i class="fas fa-info-circle"></i>
+                    No approved workers
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Rejected Applications -->
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-times-circle"></i>
+                Rejected Applications
+                <span class="badge bg-light text-danger">{{ rejected_workers.count }}</span>
+            </h5>
+        </div>
+        <div class="card-body">
+            {% if rejected_workers %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Username</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Category</th>
+                                <th>Rejected</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for profile in rejected_workers %}
+                                <tr>
+                                    <td>{{ profile.user.username }}</td>
+                                    <td>{{ profile.user.first_name }} {{ profile.user.last_name }}</td>
+                                    <td>{{ profile.user.email }}</td>
+                                    <td>
+                                        {% if profile.category %}
+                                            <span class="badge bg-info">{{ profile.get_category_display }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">General</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ profile.approved_at|date:"d M, Y" }}</td>
+                                    <td>
+                                        {% if profile.rejection_reason %}
+                                            <small class="text-muted">{{ profile.rejection_reason|truncatewords:10 }}</small>
+                                        {% else %}
+                                            <span class="text-muted">—</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="alert alert-info small" role="alert">
+                    <strong>Note:</strong> Rejected applicants can reapply at any time.
+                </div>
+            {% else %}
+                <div class="alert alert-info mb-0" role="alert">
+                    <i class="fas fa-info-circle"></i>
+                    No rejected applications
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

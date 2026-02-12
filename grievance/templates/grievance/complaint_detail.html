@@ -1,0 +1,40 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h1>Complaint {{ complaint.complaint_id }}</h1>
+        <p>{{ complaint.title }}</p>
+    </div>
+    <div class="detail-grid">
+        <div class="detail-card">
+            <h3>Status</h3>
+            <span class="badge status-{{ complaint.status|lower }}">{{ complaint.get_status_display }}</span>
+            <p class="muted">Priority: {{ complaint.get_priority_display }}</p>
+            <p class="muted">Category: {{ complaint.get_category_display }}</p>
+            <p class="muted">Location: {{ complaint.location }}</p>
+        </div>
+        <div class="detail-card">
+            <h3>Details</h3>
+            <p>{{ complaint.description }}</p>
+            <p class="muted">Filed by {{ complaint.citizen.username }} on {{ complaint.created_at|date:'M d, Y' }}</p>
+            <p class="muted">Assigned worker: {{ complaint.assigned_worker|default:'Awaiting assignment' }}</p>
+        </div>
+    </div>
+
+    {% if complaint.duplicate_of %}
+        <div class="notice">
+            Marked duplicate of {{ complaint.duplicate_of.complaint_id }}.
+        </div>
+    {% endif %}
+
+    <div class="card-actions">
+        {% if user_role == 'officer' or complaint.assigned_worker == user %}
+            <a class="button ghost" href="{% url 'grievance:complaint_update' complaint.pk %}">Update status</a>
+        {% endif %}
+        {% if user_role == 'citizen' and complaint.status == 'RESOLVED' and not complaint.feedback_rating %}
+            <a class="button" href="{% url 'grievance:feedback' complaint.pk %}">Leave feedback</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

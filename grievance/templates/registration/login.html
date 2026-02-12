@@ -1,0 +1,26 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h1>Welcome back</h1>
+        <p>Login to track and manage rural complaints.</p>
+    </div>
+    <form method="post" class="form-stack">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            <label for="id_username">Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+        <div>
+            <label for="id_password">Password</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+        <button class="button" type="submit">Login</button>
+        <p class="muted">New user? <a class="link" href="{% url 'grievance:signup' %}">Create an account</a></p>
+    </form>
+</section>
+{% endblock %}

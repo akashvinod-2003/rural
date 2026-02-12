@@ -1,0 +1,55 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">AI-enabled rural grievance management</p>
+        <h1>Report village issues. Track progress. Celebrate fixes.</h1>
+        <p>
+            A role-based system for citizens, Panchayat officers, and field workers.
+            Complaints are categorized, prioritized, and routed using simple AI rules.
+        </p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a class="button" href="{% url 'grievance:dashboard' %}">Go to dashboard</a>
+            {% else %}
+                <a class="button" href="{% url 'grievance:signup' %}">Create citizen account</a>
+                <a class="button" href="{% url 'grievance:worker_register' %}">Apply as worker</a>
+                <a class="button ghost" href="{% url 'grievance:login' %}">Login</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="status-card">
+            <h3>Live complaint flow</h3>
+            <ul>
+                <li>Online registration with unique IDs</li>
+                <li>AI-based category and priority</li>
+                <li>Automatic worker assignment</li>
+                <li>Status tracking and feedback</li>
+            </ul>
+        </div>
+        <div class="signal-grid">
+            <div class="signal">Road repair</div>
+            <div class="signal">Water leak</div>
+            <div class="signal">Power outage</div>
+            <div class="signal">Sanitation</div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-strip">
+    <div class="feature">
+        <h2>Citizen view</h2>
+        <p>Submit complaints, check status, and rate the resolution.</p>
+    </div>
+    <div class="feature">
+        <h2>Officer desk</h2>
+        <p>See the full queue, spot duplicates, and assign workers.</p>
+    </div>
+    <div class="feature">
+        <h2>Worker module</h2>
+        <p>Get assigned tasks, update progress, and close issues.</p>
+    </div>
+</section>
+{% endblock %}

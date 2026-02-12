@@ -1,0 +1,22 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h1>Update complaint</h1>
+        <p>{{ complaint.complaint_id }} - {{ complaint.title }}</p>
+    </div>
+    <form method="post" class="form-stack">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button class="button" type="submit">Save update</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <h1>Feedback</h1>
+        <p>Rate the resolution for {{ complaint.complaint_id }}.</p>
+    </div>
+    <form method="post" class="form-stack">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div>
+            <label for="id_feedback_rating">Rating (1 to 5)</label>
+            {{ form.feedback_rating }}
+            {{ form.feedback_rating.errors }}
+        </div>
+        <div>
+            <label for="id_feedback_comment">Comment</label>
+            {{ form.feedback_comment }}
+            {{ form.feedback_comment.errors }}
+        </div>
+        <button class="button" type="submit">Submit feedback</button>
+    </form>
+</section>
+{% endblock %}

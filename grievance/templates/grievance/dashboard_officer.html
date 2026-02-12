@@ -1,0 +1,62 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="dashboard">
+    <div class="dash-head">
+        <div>
+            <h1>Panchayat officer desk</h1>
+            <p>Monitor all grievances, spot duplicates, and assign workers.</p>
+        </div>
+        <div>
+            <a class="button" href="{% url 'grievance:worker_applications' %}">
+                <i class="fas fa-users"></i> Manage Worker Applications
+            </a>
+        </div>
+    </div>
+
+    {% if complaints %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Citizen</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Worker</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for complaint in complaints %}
+                        <tr>
+                            <td>{{ complaint.complaint_id }}</td>
+                            <td>{{ complaint.title }}</td>
+                            <td>{{ complaint.citizen.username }}</td>
+                            <td>{{ complaint.get_category_display }}</td>
+                            <td>{{ complaint.get_priority_display }}</td>
+                            <td>
+                                <span class="badge status-{{ complaint.status|lower }}">
+                                    {{ complaint.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ complaint.assigned_worker|default:'Unassigned' }}</td>
+                            <td>
+                                <a class="link" href="{% url 'grievance:complaint_detail' complaint.pk %}">View</a>
+                                <a class="link" href="{% url 'grievance:complaint_update' complaint.pk %}">Update</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No complaints found</h3>
+            <p>Citizen submissions will populate this list automatically.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

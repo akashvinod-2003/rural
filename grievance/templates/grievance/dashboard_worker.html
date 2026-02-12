@@ -1,0 +1,38 @@
+{% extends 'grievance/base.html' %}
+
+{% block content %}
+<section class="dashboard">
+    <div class="dash-head">
+        <div>
+            <h1>Worker assignments</h1>
+            <p>Handle assigned issues and update progress in real time.</p>
+        </div>
+    </div>
+
+    {% if complaints %}
+        <div class="card-grid">
+            {% for complaint in complaints %}
+                <article class="card">
+                    <div class="card-top">
+                        <div>
+                            <span class="tag">{{ complaint.complaint_id }}</span>
+                            <h3>{{ complaint.title }}</h3>
+                        </div>
+                        <span class="badge status-{{ complaint.status|lower }}">{{ complaint.get_status_display }}</span>
+                    </div>
+                    <p class="muted">{{ complaint.location }} | {{ complaint.get_category_display }} | {{ complaint.get_priority_display }}</p>
+                    <div class="card-actions">
+                        <a class="link" href="{% url 'grievance:complaint_detail' complaint.pk %}">View</a>
+                        <a class="link" href="{% url 'grievance:complaint_update' complaint.pk %}">Update status</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No assignments</h3>
+            <p>New tasks will be assigned based on workload.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
